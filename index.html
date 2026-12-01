@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GENIUSWEB | Diseño de Páginas Web Personalizadas</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Cinta superior -->
+  <div class="top-banner">
+    DISEÑO 100% PERSONALIZADO • ADAPTABLE A MÓVILES • ENTREGA EN TIEMPO Y FORMA
+  </div>
+
+  <!-- Navegación y Hero -->
+  <header class="hero">
+    <nav class="navbar container">
+      <img src="./assets/img/logo-geniusweb.png" alt="Logo GENIUSWEB" class="logo" />
+      <a href="#cotizar" class="btn btn-outline">Cotizar ahora</a>
+    </nav>
+
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="badge">SOLUCIONES WEB A LA MEDIDA</span>
+        <h1>Diseño de Páginas Web <span>Profesionales y Personalizadas</span></h1>
+        <p class="hero-subtitle">
+          En GENIUSWEB desarrollamos sitios web innovadores que reflejan la identidad de tu negocio,
+          generan confianza y convierten visitantes en clientes reales.
+        </p>
+        <ul class="benefits-list">
+          <li>Diseño exclusivo alineado a la identidad de tu marca</li>
+          <li>100% adaptable a celulares, tabletas y computadoras</li>
+          <li>Optimizado para velocidad, claridad y contacto inmediato</li>
+          <li>Acompañamiento puntual y actualizaciones constantes</li>
+        </ul>
+        <a href="#cotizar" class="btn btn-primary">Solicita tu cotización →</a>
+      </div>
+
+      <!-- Tarjeta visual / vista previa -->
+      <div class="hero-card">
+        <div class="sparkle-header">Presencia Digital Efectiva</div>
+        <p>Convierte tu sitio web en tu mejor canal de ventas con estructura profesional y contacto directo.</p>
+        <div class="metrics-mini">
+          <div><strong>100%</strong><span>Responsivo</span></div>
+          <div><strong>24/7</strong><span>Disponible</span></div>
+          <div><strong>Ágil</strong><span>Entrega puntual</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Formulario de Cotización -->
+  <section id="cotizar" class="quote-section">
+    <div class="container">
+      <div class="quote-box">
+        <h2>Quiero mi cotización sin costo</h2>
+        <p class="quote-desc">Completa tus datos y recibe una propuesta adaptada a las necesidades de tu negocio.</p>
+
+        <form id="form-cotizacion" class="quote-form">
+          <div class="form-group">
+            <label for="nombre">Nombre completo *</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan García" required />
+          </div>
+
+          <div class="form-group">
+            <label for="whatsapp">WhatsApp *</label>
+            <input type="tel" id="whatsapp" name="whatsapp" placeholder="Ej. 5512345678" required />
+          </div>
+
+          <div class="form-group">
+            <label for="correo">Correo electrónico *</label>
+            <input type="email" id="correo" name="correo" placeholder="nombre@tuempresa.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="giro">¿Cuál es el giro de tu negocio? *</label>
+            <select id="giro" name="giro" required>
+              <option value="">Selecciona tu giro</option>
+              <option value="Comercio / Tienda">Comercio / Tienda</option>
+              <option value="Servicios Profesionales">Servicios Profesionales</option>
+              <option value="Salud / Clínica">Salud / Clínica</option>
+              <option value="Restaurante / Alimentos">Restaurante / Alimentos</option>
+              <option value="Educación / Cursos">Educación / Cursos</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="presupuesto">Presupuesto asignado *</label>
+            <select id="presupuesto" name="presupuesto" required>
+              <option value="">Selecciona tu presupuesto</option>
+              <option value="Menos de $5,000 MXN">Menos de $5,000 MXN</option>
+              <option value="$5,000 - $10,000 MXN">$5,000 - $10,000 MXN</option>
+              <option value="$10,000 - $15,000 MXN">$10,000 - $15,000 MXN</option>
+              <option value="Más de $15,000 MXN">Más de $15,000 MXN</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="plazo">Plazo requerido *</label>
+            <select id="plazo" name="plazo" required>
+              <option value="">Selecciona un plazo</option>
+              <option value="Urgente (1 a 2 semanas)">Urgente (1 a 2 semanas)</option>
+              <option value="Estándar (2 a 3 semanas)">Estándar (2 a 3 semanas)</option>
+              <option value="Flexible (1 mes o más)">Flexible (1 mes o más)</option>
+            </select>
+          </div>
+
+          <button type="submit" id="btn-enviar" class="btn btn-primary btn-full">
+            Solicitar mi cotización gratuita →
+          </button>
+        </form>
+
+        <!-- Mensaje posterior al envío + acceso directo a WhatsApp -->
+        <div id="confirmacion-box" class="confirm-box hidden">
+          <p><strong>¡Solicitud registrada!</strong> Nuestro equipo ya recibió tus datos.</p>
+          <a id="btn-whatsapp-directo" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp">
+            Enviar resumen por WhatsApp ahora
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beneficios -->
+  <section class="features-section container">
+    <div class="section-header">
+      <span class="badge">LO ESENCIAL</span>
+      <h2>¿Qué hace que un sitio web realmente genere resultados?</h2>
+    </div>
+    <div class="cards-grid">
+      <article class="card">
+        <h3>Carga rápida</h3>
+        <p>Un sitio ágil evita que los visitantes abandonen tu página antes de conocer tus servicios.</p>
+      </article>
+      <article class="card">
+        <h3>100% responsivo</h3>
+        <p>Visualización limpia y navegación cómoda desde cualquier teléfono, tableta o computadora.</p>
+      </article>
+      <article class="card">
+        <h3>Botones estratégicos</h3>
+        <p>Guía clara para que el cliente solicite información o cotice sin perderse.</p>
+      </article>
+      <article class="card">
+        <h3>Identidad sólida</h3>
+        <p>Diseño profesional que transmite confianza y diferencia tu marca de la competencia.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Proceso -->
+  <section class="process-section container">
+    <div class="section-header">
+      <span class="badge">PROCESO</span>
+      <h2>Un proceso claro, de principio a fin</h2>
+    </div>
+    <div class="cards-grid">
+      <article class="card step-card">
+        <span class="step-num">01</span>
+        <h3>Brief del proyecto</h3>
+        <p>Conocemos tu empresa, objetivos y necesidades específicas.</p>
+      </article>
+      <article class="card step-card">
+        <span class="step-num">02</span>
+        <h3>Planeación</h3>
+        <p>Definimos la estructura, secciones y alcance de tu sitio web.</p>
+      </article>
+      <article class="card step-card">
+        <span class="step-num">03</span>
+        <h3>Diseño y desarrollo</h3>
+        <p>Creamos y programamos tu página de forma 100% personalizada.</p>
+      </article>
+      <article class="card step-card">
+        <span class="step-num">04</span>
+        <h3>Entrega puntual</h3>
+        <p>Publicamos tu sitio y lo dejamos listo para recibir clientes.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <strong>GENIUSWEB</strong>
+        <p>Diseño y desarrollo de páginas web innovadoras y personalizadas.</p>
+      </div>
+      <a href="./admin.html" class="admin-link">Acceso equipo</a>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/cotizacion.js"></script>
+</body>
+</html>

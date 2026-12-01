@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin | GENIUSWEB</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <style>
+    .admin-wrapper {
+      padding: 3rem 0;
+    }
+    .login-card {
+      max-width: 420px;
+      margin: 2rem auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+    .login-card h1 {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+    .login-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.5rem;
+    }
+    .login-card .form-group {
+      margin-bottom: 1rem;
+    }
+    .error-msg {
+      color: #f87171;
+      font-size: 0.88rem;
+      margin-top: 0.5rem;
+      min-height: 1.2rem;
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .panel-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .panel-controls select,
+    .panel-controls input {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      color: var(--text-main);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+    th {
+      color: #60a5fa;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.6);
+    }
+    .status-select {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.35rem 0.5rem;
+    }
+    .btn-sm {
+      padding: 0.45rem 0.8rem;
+      font-size: 0.82rem;
+      border-radius: 8px;
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      color: #4ade80;
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar container">
+    <a href="./index.html">
+      <img src="./assets/img/logo-geniusweb.png" alt="Logo GENIUSWEB" class="logo" />
+    </a>
+    <a href="./index.html" class="btn btn-outline">Ver página pública</a>
+  </header>
+
+  <main class="container admin-wrapper">
+    <!-- Vista de inicio de sesión -->
+    <section id="login-section" class="login-card">
+      <h1>Acceso GENIUSWEB</h1>
+      <p>Inicia sesión con tu cuenta de administrador para ver cotizaciones en tiempo real.</p>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="admin-email">Correo electrónico</label>
+          <input type="email" id="admin-email" required placeholder="admin@geniusweb.com" />
+        </div>
+        <div class="form-group">
+          <label for="admin-password">Contraseña</label>
+          <input type="password" id="admin-password" required placeholder="••••••••" />
+        </div>
+        <button type="submit" id="btn-login" class="btn btn-primary btn-full">Entrar al panel</button>
+        <p id="login-error" class="error-msg"></p>
+      </form>
+    </section>
+
+    <!-- Vista protegida del panel -->
+    <section id="panel-section" class="hidden">
+      <div class="panel-header">
+        <div>
+          <span class="live-badge">● En tiempo real</span>
+          <h1 style="margin-top: 0.4rem;">Cotizaciones recibidas</h1>
+        </div>
+        <button type="button" id="btn-logout" class="btn btn-outline">Cerrar sesión</button>
+      </div>
+
+      <div class="panel-controls">
+        <input type="search" id="filtro-texto" placeholder="Buscar por nombre, correo o giro..." />
+        <select id="filtro-estado">
+          <option value="TODOS">Todos los estados</option>
+          <option value="Nuevo">Nuevo</option>
+          <option value="Contactado">Contactado</option>
+          <option value="Cotizado">Cotizado</option>
+          <option value="Cerrado">Cerrado</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Cliente</th>
+              <th>Contacto</th>
+              <th>Giro</th>
+              <th>Presupuesto</th>
+              <th>Plazo</th>
+              <th>Estado</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-cotizaciones">
+            <tr>
+              <td colspan="8">Cargando cotizaciones...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/admin.js"></script>
+</body>
+</html>
