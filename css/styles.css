@@ -50,9 +50,10 @@ body {
 }
 
 .logo {
-  height: 46px;
-  width: auto;
+  height: 100px; 
+  max-width: none;
   object-fit: contain;
+  display: block;
 }
 
 .hero {
